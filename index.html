@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Email Awareness Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .presentation-container {
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px;
+            min-height: 600px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #e74c3c;
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 2em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .warning-icon {
+            background: #e74c3c;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .info-icon {
+            background: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .shield-icon {
+            background: #27ae60;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+
+        .indicator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .indicator-card {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .indicator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .indicator-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .email-example {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .email-header {
+            background: #343a40;
+            color: white;
+            padding: 10px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 8px 8px 0 0;
+            font-size: 0.9em;
+        }
+
+        .suspicious {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 3px 8px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 2px;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.1);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .action-steps {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .action-steps h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .action-steps ul {
+            list-style: none;
+        }
+
+        .action-steps li {
+            margin: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .action-steps li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: center;
+            color: #555;
+            margin: 30px 0;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 10px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            color: #e74c3c;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">7</span>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div style="position: absolute; top: 20px; left: 20px; background: linear-gradient(135deg, #3498db, #2c3e50, #27ae60, #95a5a6); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.2em; font-weight: 300;">
+                Roadlesstrodden
+            </div>
+            <h1>🛡️ Cybersecurity Training</h1>
+            <div style="text-align: center; margin: 40px 0;">
+                <div style="font-size: 4em; color: #e74c3c; margin: 20px 0;">🎣</div>
+                <h2 style="color: #2c3e50; justify-content: center;">Phishing Email Awareness</h2>
+            </div>
+            <p class="intro-text">
+                Learn to identify and protect yourself from phishing attacks - one of the most common cyber threats facing organizations today.
+            </p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">91%</span>
+                    <div class="stat-label">of cyberattacks<br>start with phishing</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">$4.91M</span>
+                    <div class="stat-label">average cost of<br>a data breach</div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">30%</span>
+                    <div class="stat-label">of phishing emails<br>are opened</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: What is Phishing? -->
+        <div class="slide">
+            <h2><div class="warning-icon">⚠️</div>What is Phishing?</h2>
+            <p class="intro-text">
+                Phishing is a cybercrime where attackers impersonate legitimate organizations to steal sensitive information like passwords, credit card numbers, or personal data.
+            </p>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>📧 Email Phishing</h3>
+                    <p>Fraudulent emails that appear to be from trusted sources</p>
+                </div>
+                <div class="tip-card">
+                    <h3>📱 SMS Phishing</h3>
+                    <p>Malicious text messages (smishing)</p>
+                </div>
+                <div class="tip-card">
+                    <h3>📞 Voice Phishing</h3>
+                    <p>Phone calls requesting sensitive information (vishing)</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🎯 Spear Phishing</h3>
+                    <p>Targeted attacks using personal information</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: How to Spot Phishing Emails -->
+        <div class="slide">
+            <h2><div class="info-icon">🔍</div>How to Spot Phishing Emails</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px; color: #666;">
+                Phishing emails often contain telltale signs that reveal their malicious intent. Learning to identify these red flags is your first line of defense.
+            </p>
+            
+            <div class="email-example">
+                <div class="email-header">
+                    From: <span class="suspicious">security-team@amazom.com</span><br>
+                    Subject: <span class="suspicious">URGENT: Your account will be suspended!</span>
+                </div>
+                <p>Dear <span class="suspicious">Valued Customer</span>,</p>
+                <p>We have detected <span class="suspicious">suspicious activity</span> on your account. You must <span class="suspicious">verify your information immediately</span> or your account will be suspended within 24 hours.</p>
+                <p><span style="background: #ff6b6b; color: white; padding: 5px 10px; border-radius: 5px;">Click Here to Verify Now</span></p>
+                <p>Thank you,<br><span class="suspicious">Amazon Security Team</span></p>
+            </div>
+            
+            <p style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+                <strong>⚠️ Red Flags Identified:</strong> Suspicious sender domain, urgent language, generic greeting, threatening tone, and suspicious links.
+            </p>
+        </div>
+
+        <!-- Slide 4: Five Key Indicators -->
+        <div class="slide">
+            <h2><div class="warning-icon">🚨</div>Five Key Indicators of Phishing Emails</h2>
+            <div class="indicator-grid">
+                <div class="indicator-card">
+                    <h3>1️⃣ Suspicious Sender</h3>
+                    <p>• Unfamiliar email addresses<br>
+                    • Slight misspellings in domains<br>
+                    • Generic sender names<br>
+                    • Public email domains for business</p>
+                </div>
+                <div class="indicator-card">
+                    <h3>2️⃣ Urgent Language</h3>
+                    <p>• "Act now or lose access"<br>
+                    • "Immediate action required"<br>
+                    • "Account will be suspended"<br>
+                    • Artificial time pressure</p>
+                </div>
+                <div class="indicator-card">
+                    <h3>3️⃣ Generic Greetings</h3>
+                    <p>• "Dear Customer"<br>
+                    • "Dear Sir/Madam"<br>
+                    • "To Whom It May Concern"<br>
+                    • Missing your actual name</p>
+                </div>
+                <div class="indicator-card">
+                    <h3>4️⃣ Suspicious Links</h3>
+                    <p>• Hover to reveal true destination<br>
+                    • Shortened URLs (bit.ly, tinyurl)<br>
+                    • Mismatched domains<br>
+                    • Unusual subdomains</p>
+                </div>
+                <div class="indicator-card">
+                    <h3>5️⃣ Poor Grammar</h3>
+                    <p>• Spelling mistakes<br>
+                    • Grammatical errors<br>
+                    • Awkward phrasing<br>
+                    • Inconsistent formatting</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: What to Look For -->
+        <div class="slide">
+            <h2><div class="info-icon">👀</div>What to Look For in Email Headers & Content</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                <div>
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">🔍 Examine the Sender</h3>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li>✓ Check the full email address</li>
+                        <li>✓ Verify the domain name</li>
+                        <li>✓ Look for typos in company names</li>
+                        <li>✓ Be wary of public email domains</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="color: #e74c3c; margin-bottom: 15px;">📝 Analyze the Content</h3>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li>✓ Check for spelling/grammar errors</li>
+                        <li>✓ Look for urgent or threatening language</li>
+                        <li>✓ Verify personal information accuracy</li>
+                        <li>✓ Question unexpected requests</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 25px; border-radius: 10px; border-left: 4px solid #3498db;">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;">🔗 Link Verification Tips</h3>
+                <p style="margin-bottom: 10px; color: #555;">Before clicking any link:</p>
+                <ul style="color: #555; line-height: 1.6;">
+                    <li>• Hover over links to see the actual destination</li>
+                    <li>• Type the website address directly into your browser</li>
+                    <li>• Use official mobile apps instead of email links</li>
+                    <li>• Be cautious of shortened URLs</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: If You Receive a Phishing Email -->
+        <div class="slide">
+            <h2><div class="shield-icon">🛡️</div>If You Receive a Phishing Email</h2>
+            
+            <div class="action-steps">
+                <h3>🚫 DO NOT:</h3>
+                <ul>
+                    <li>Click on any links or attachments</li>
+                    <li>Reply to the email</li>
+                    <li>Provide any personal information</li>
+                    <li>Forward the email to others</li>
+                    <li>Download any files</li>
+                </ul>
+            </div>
+
+            <div class="action-steps" style="background: linear-gradient(135deg, #00b894, #00a085);">
+                <h3>✅ DO:</h3>
+                <ul>
+                    <li>Delete the email immediately</li>
+                    <li>Report it to your IT security team</li>
+                    <li>Mark it as spam/phishing</li>
+                    <li>Verify requests through official channels</li>
+                    <li>Update your security awareness</li>
+                </ul>
+            </div>
+
+            <div style="background: #fff3cd; padding: 20px; border-radius: 10px; margin: 20px 0; text-align: center;">
+                <strong>🏢 Company Policy:</strong> Always report suspicious emails to security@yourcompany.com
+            </div>
+        </div>
+
+        <!-- Slide 7: Best Practices -->
+        <div class="slide">
+            <h2><div class="shield-icon">✨</div>Best Practices & Prevention</h2>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>🔐 Use Strong Authentication</h3>
+                    <p>Enable two-factor authentication (2FA) on all important accounts</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🔄 Keep Software Updated</h3>
+                    <p>Regular updates patch security vulnerabilities</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🎓 Stay Educated</h3>
+                    <p>Attend security training and stay informed about new threats</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🤔 Trust Your Instincts</h3>
+                    <p>When in doubt, verify through official channels</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 30px; border-radius: 15px; margin: 30px 0; text-align: center;">
+                <h3 style="margin-bottom: 15px; font-size: 1.5em;">Remember: You Are the First Line of Defense! 🛡️</h3>
+                <p style="font-size: 1.1em;">Your vigilance and awareness are crucial in protecting our organization from cyber threats.</p>
+            </div>
+
+            <div style="text-align: center; margin: 20px 0;">
+                <p style="color: #666; font-size: 1em;">
+                    Questions? Contact your IT Security Team<br>
+                    📧 security@yourcompany.com | 📞 (555) 123-SECURITY
+                </p>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+            
+            if (index === totalSlides - 1) {
+                document.getElementById('nextBtn').textContent = 'Complete ✓';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Next →';
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = totalSlides - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        // Initialize
+        showSlide(0);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    </script>
+</body>
+</html>
